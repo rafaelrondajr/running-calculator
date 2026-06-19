@@ -1,0 +1,553 @@
+:root {
+  --bg: #1c1d22;
+  --bg-elevated: #26282e;
+  --bg-input: #2e3037;
+  --sub: #5e6068;
+  --text: #d4d6dc;
+  --main: #4ec77a;
+  --main-dim: rgba(78, 199, 122, 0.35);
+  --error: #ca4754;
+  --radius: 10px;
+  --speed: 0.12s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  user-select: none;
+}
+
+.logo span {
+  color: var(--main);
+}
+
+.config {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.75rem;
+}
+
+.config-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.config-label {
+  font-size: 0.72rem;
+  color: var(--sub);
+  margin-right: 0.4rem;
+  text-transform: lowercase;
+  user-select: none;
+}
+
+.config-btn {
+  background: none;
+  border: none;
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color var(--speed), background var(--speed);
+}
+
+.config-btn:hover {
+  color: var(--text);
+}
+
+.config-btn.active {
+  color: var(--main);
+  background: rgba(78, 199, 122, 0.1);
+}
+
+/* ---------- Cards ---------- */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--sub);
+  margin-left: 0.4rem;
+}
+
+/* ---------- Calculator ---------- */
+.solve-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.input-block.solved {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.input-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.unit-suffix {
+  color: var(--sub);
+  font-weight: 400;
+}
+
+input[type="number"] {
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--speed);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+input[type="number"]:focus {
+  border-color: var(--main-dim);
+}
+
+input::placeholder {
+  color: var(--sub);
+}
+
+.time-fields {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.time-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.time-field input {
+  text-align: center;
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+}
+
+.time-field-label {
+  font-size: 0.65rem;
+  color: var(--sub);
+  user-select: none;
+}
+
+.time-sep {
+  color: var(--sub);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  padding-top: 0.55rem;
+  user-select: none;
+}
+
+.pace-suffix {
+  font-size: 0.75rem;
+  color: var(--sub);
+  padding-top: 0.75rem;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.speed-label {
+  margin-top: 0.25rem;
+}
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.speed-suffix {
+  font-size: 0.75rem;
+  color: var(--sub);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.presets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: var(--bg-input);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  align-self: flex-start;
+}
+
+.preset-btn {
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: color var(--speed), background var(--speed);
+}
+
+.preset-btn:hover {
+  color: var(--text);
+}
+
+.preset-btn.active {
+  color: var(--main);
+  background: rgba(78, 199, 122, 0.1);
+}
+
+/* ---------- Results ---------- */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(2, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.result-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.result.big .result-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.result-label {
+  font-size: 0.7rem;
+  color: var(--sub);
+}
+
+.segments {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--bg-input);
+}
+
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.segment-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.segment-label {
+  font-size: 0.7rem;
+  color: var(--sub);
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.data-table th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sub);
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--bg-input);
+}
+
+.data-table td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid rgba(46, 48, 55, 0.5);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(46, 48, 55, 0.4);
+}
+
+.data-table td:first-child {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--sub);
+}
+
+.data-table tr.highlight td {
+  color: var(--main);
+  font-weight: 600;
+}
+
+.data-table td.purpose-cell {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--sub);
+  font-size: 0.78rem;
+}
+
+/* ---------- Calories ---------- */
+.calories-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.weight-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weight-input input {
+  width: 110px;
+}
+
+#weight-unit-group {
+  background: var(--bg-input);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--sub);
+  padding-bottom: 1rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .app {
+    padding: 1.25rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .main {
+    gap: 1.25rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  /* Stack the calculator inputs into a single column with clear separators */
+  .inputs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .input-block:not(:last-child) {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--bg-input);
+  }
+
+  /* Trim the oversized inputs so each block is more compact */
+  input[type="number"] {
+    font-size: 1rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .presets {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .result.big {
+    grid-column: 1 / -1;
+  }
+
+  .result.big .result-value {
+    font-size: 2rem;
+  }
+
+  .segments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Training paces: 4 columns are too wide for mobile — stack each run type as a card */
+  #training-table,
+  #training-table tbody,
+  #training-table tr,
+  #training-table td {
+    display: block;
+    width: 100%;
+  }
+
+  #training-table thead {
+    display: none;
+  }
+
+  #training-table tr {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--bg-input);
+  }
+
+  #training-table tr:last-child {
+    border-bottom: none;
+  }
+
+  #training-table td {
+    border: none;
+    padding: 0.1rem 0;
+  }
+
+  #training-table td.zone-name {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  /* Label/value rows: "Pace /km    8:25 – 8:57" */
+  #training-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  #training-table td[data-label]::before {
+    content: attr(data-label);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sub);
+    white-space: nowrap;
+  }
+
+  #training-table td.purpose-cell {
+    margin-top: 0.35rem;
+  }
+}

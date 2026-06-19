@@ -1,0 +1,12 @@
+{
+  "name": "pacecalc",
+  "version": "1.0.0",
+  "description": "A runner-friendly pace calculator (pace, time, distance, splits, race predictions, training paces).",
+  "scripts": {
+    "test": "node smoke-test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  },
+  "private": true
+}

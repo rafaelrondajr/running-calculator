@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaceCalc — Running Pace Calculator</title>
+  <meta name="description" content="Running pace calculator: pace, speed, splits, race predictions and training paces from your distance and finish time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="logo">pace<span>calc</span></h1>
+      <div class="config" role="group" aria-label="Units">
+        <div class="config-group" id="unit-group">
+          <span class="config-label">units</span>
+          <button class="config-btn active" data-unit="km">km</button>
+          <button class="config-btn" data-unit="mi">miles</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ============ Calculator ============ -->
+      <section class="card calc-card">
+        <div class="solve-row" role="group" aria-label="Solve for">
+          <span class="config-label">solve for</span>
+          <button class="config-btn solve-btn active" data-solve="pace">pace</button>
+          <button class="config-btn solve-btn" data-solve="time">time</button>
+          <button class="config-btn solve-btn" data-solve="distance">distance</button>
+        </div>
+
+        <div class="inputs-grid">
+          <!-- Distance -->
+          <div class="input-block" id="block-distance">
+            <label class="input-label" for="distance-input">Distance <span class="unit-suffix" id="distance-unit-label">km</span></label>
+            <input type="number" id="distance-input" min="0" step="0.01" placeholder="21" inputmode="decimal" />
+            <div class="presets" role="group" aria-label="Distance presets">
+              <button class="preset-btn" data-km="5">5K</button>
+              <button class="preset-btn" data-km="10">10K</button>
+              <button class="preset-btn" data-km="16">16K</button>
+              <button class="preset-btn" data-km="21.0975">Half</button>
+              <button class="preset-btn" data-km="42.195">Marathon</button>
+            </div>
+          </div>
+
+          <!-- Time -->
+          <div class="input-block" id="block-time">
+            <label class="input-label" id="time-label">Finish time</label>
+            <div class="time-fields" role="group" aria-labelledby="time-label">
+              <div class="time-field">
+                <input type="number" id="time-h" min="0" max="99" step="1" placeholder="2" inputmode="numeric" aria-label="Hours" />
+                <span class="time-field-label">hr</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-field">
+                <input type="number" id="time-m" min="0" max="59" step="1" placeholder="30" inputmode="numeric" aria-label="Minutes" />
+                <span class="time-field-label">min</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-field">
+                <input type="number" id="time-s" min="0" max="59" step="1" placeholder="00" inputmode="numeric" aria-label="Seconds" />
+                <span class="time-field-label">sec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pace -->
+          <div class="input-block" id="block-pace">
+            <label class="input-label" id="pace-label">Pace</label>
+            <div class="time-fields" role="group" aria-labelledby="pace-label">
+              <div class="time-field">
+                <input type="number" id="pace-m" min="0" max="59" step="1" placeholder="7" inputmode="numeric" aria-label="Pace minutes" />
+                <span class="time-field-label">min</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-field">
+                <input type="number" id="pace-s" min="0" max="59" step="1" placeholder="08" inputmode="numeric" aria-label="Pace seconds" />
+                <span class="time-field-label">sec</span>
+              </div>
+              <span class="pace-suffix" id="pace-unit-label">/km</span>
+            </div>
+            <label class="input-label speed-label" for="speed-input">Speed</label>
+            <div class="speed-row">
+              <input type="number" id="speed-input" min="0" step="0.1" placeholder="8.4" inputmode="decimal" aria-label="Speed" />
+              <span class="speed-suffix" id="speed-unit-label">km/h</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Results ============ -->
+      <section class="card results-card" id="results-card">
+        <div class="results-grid">
+          <div class="result big" id="result-primary">
+            <span class="result-value" id="primary-value">—</span>
+            <span class="result-label" id="primary-label">pace</span>
+          </div>
+          <div class="result" id="res-block-pace-km">
+            <span class="result-value" id="res-pace-km">—</span>
+            <span class="result-label">min / km</span>
+          </div>
+          <div class="result" id="res-block-pace-mi" hidden>
+            <span class="result-value" id="res-pace-mi">—</span>
+            <span class="result-label">min / mile</span>
+          </div>
+          <div class="result" id="res-block-speed-kmh">
+            <span class="result-value" id="res-speed-kmh">—</span>
+            <span class="result-label">km/h</span>
+          </div>
+          <div class="result" id="res-block-speed-mph" hidden>
+            <span class="result-value" id="res-speed-mph">—</span>
+            <span class="result-label">mph</span>
+          </div>
+        </div>
+
+        <div class="segments" id="segments">
+          <h2 class="section-title">Time per segment</h2>
+          <div class="segments-grid">
+            <div class="segment"><span class="segment-value" id="seg-400">—</span><span class="segment-label">400 m lap</span></div>
+            <div class="segment"><span class="segment-value" id="seg-1k">—</span><span class="segment-label">1 km</span></div>
+            <div class="segment"><span class="segment-value" id="seg-1mi">—</span><span class="segment-label">1 mile</span></div>
+            <div class="segment"><span class="segment-value" id="seg-5k">—</span><span class="segment-label">5 km</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Splits ============ -->
+      <section class="card" id="splits-card" hidden>
+        <h2 class="section-title">Splits <span class="section-sub" id="splits-sub"></span></h2>
+        <div class="table-wrap">
+          <table class="data-table" id="splits-table">
+            <thead>
+              <tr><th id="splits-dist-head">km</th><th>Split</th><th>Cumulative</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Predictions ============ -->
+      <section class="card" id="predictions-card" hidden>
+        <h2 class="section-title">Race predictions <span class="section-sub">Riegel formula, based on your result</span></h2>
+        <div class="table-wrap">
+          <table class="data-table" id="predictions-table">
+            <thead>
+              <tr><th>Race</th><th>Predicted time</th><th id="pred-pace-head">Pace /km</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Training paces ============ -->
+      <section class="card" id="training-card" hidden>
+        <h2 class="section-title">Training paces <span class="section-sub">derived from your race pace</span></h2>
+        <div class="table-wrap">
+          <table class="data-table" id="training-table">
+            <thead>
+              <tr><th>Run type</th><th id="train-pace-head">Pace /km</th><th id="train-speed-head">Speed km/h</th><th>Purpose</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Calories ============ -->
+      <section class="card" id="calories-card">
+        <h2 class="section-title">Calories <span class="section-sub">optional — enter your weight</span></h2>
+        <div class="calories-row">
+          <div class="weight-input">
+            <input type="number" id="weight-input" min="0" step="0.1" value="85" placeholder="70" inputmode="decimal" aria-label="Body weight" />
+            <div class="config-group" id="weight-unit-group">
+              <button class="config-btn active" data-wunit="kg">kg</button>
+              <button class="config-btn" data-wunit="lb">lb</button>
+            </div>
+          </div>
+          <div class="result" id="calories-result" hidden>
+            <span class="result-value" id="res-calories">—</span>
+            <span class="result-label">kcal (approx.)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Fill in any two of distance, time and pace — the third is calculated automatically. All values are estimates assuming an even pace.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
