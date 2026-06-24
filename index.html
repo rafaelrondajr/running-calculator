@@ -14,12 +14,17 @@
   <div class="app">
     <header class="header">
       <h1 class="logo">pace<span>calc</span></h1>
-      <div class="config" role="group" aria-label="Units">
-        <div class="config-group" id="unit-group">
+      <div class="header-actions">
+        <div class="config" role="group" aria-label="Units">
           <span class="config-label">units</span>
-          <button class="config-btn active" data-unit="km">km</button>
-          <button class="config-btn" data-unit="mi">miles</button>
+          <div class="config-group toggle-group" id="unit-group">
+            <button class="config-btn active" data-unit="km">km</button>
+            <button class="config-btn" data-unit="mi">miles</button>
+          </div>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
       </div>
     </header>
 
@@ -173,7 +178,7 @@
         <div class="calories-row">
           <div class="weight-input">
             <input type="number" id="weight-input" min="0" step="0.1" value="85" placeholder="70" inputmode="decimal" aria-label="Body weight" />
-            <div class="config-group" id="weight-unit-group">
+            <div class="config-group toggle-group" id="weight-unit-group">
               <button class="config-btn active" data-wunit="kg">kg</button>
               <button class="config-btn" data-wunit="lb">lb</button>
             </div>

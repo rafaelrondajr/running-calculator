@@ -404,6 +404,29 @@ for (const el of Object.values(els)) {
   el.addEventListener('input', recalc);
 }
 
+// Theme toggle (light / dark) — persisted in localStorage
+const themeToggle = $('theme-toggle');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.querySelector('.theme-icon').textContent = theme === 'light' ? '☀️' : '🌙';
+}
+let savedTheme = 'dark';
+try {
+  savedTheme = localStorage.getItem('pacecalc-theme') || 'dark';
+} catch (e) {
+  /* localStorage unavailable (e.g. private mode) — fall back to dark */
+}
+applyTheme(savedTheme);
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try {
+    localStorage.setItem('pacecalc-theme', next);
+  } catch (e) {
+    /* ignore persistence failures */
+  }
+});
+
 updateSolvedBlocks();
 updateUnitLabels();
 recalc();

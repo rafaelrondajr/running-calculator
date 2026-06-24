@@ -2,13 +2,26 @@
   --bg: #1c1d22;
   --bg-elevated: #26282e;
   --bg-input: #2e3037;
-  --sub: #5e6068;
+  --border: #5b5f6a;
+  --sub: #8b8e98;
   --text: #d4d6dc;
   --main: #4ec77a;
   --main-dim: rgba(78, 199, 122, 0.35);
   --error: #ca4754;
   --radius: 10px;
   --speed: 0.12s;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --bg-elevated: #ffffff;
+  --bg-input: #eceef1;
+  --border: #c8ccd2;
+  --sub: #6b6e78;
+  --text: #1c1d22;
+  --main: #2e9e57;
+  --main-dim: rgba(46, 158, 87, 0.35);
+  --error: #ca4754;
 }
 
 * {
@@ -67,6 +80,32 @@ body {
   color: var(--main);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--bg-input);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--speed);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover {
+  background: var(--border);
+}
+
 .config {
   display: flex;
   align-items: center;
@@ -110,6 +149,30 @@ body {
 .config-btn.active {
   color: var(--main);
   background: rgba(78, 199, 122, 0.1);
+}
+
+/* Segmented toggle (units, weight units) — clearly reads as a switch */
+.toggle-group {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.toggle-group .config-btn {
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+}
+
+.toggle-group .config-btn.active {
+  background: var(--main);
+  color: var(--bg-elevated);
+}
+
+.toggle-group .config-btn:not(.active):hover {
+  background: rgba(127, 130, 140, 0.15);
+  color: var(--text);
 }
 
 /* ---------- Cards ---------- */
@@ -158,9 +221,10 @@ body {
   gap: 0.6rem;
 }
 
+/* The quantity being solved for is computed and shown in the results,
+   so its input block is hidden from the calculator. */
 .input-block.solved {
-  opacity: 0.45;
-  pointer-events: none;
+  display: none;
 }
 
 .input-label {
@@ -176,7 +240,7 @@ body {
 
 input[type="number"] {
   background: var(--bg-input);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   font-family: 'JetBrains Mono', monospace;
@@ -195,7 +259,7 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 input[type="number"]:focus {
-  border-color: var(--main-dim);
+  border-color: var(--main);
 }
 
 input::placeholder {
