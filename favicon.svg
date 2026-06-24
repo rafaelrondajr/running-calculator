@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#1c1d22"/>
+  <!-- stopwatch top button -->
+  <rect x="13" y="3" width="6" height="3" rx="1.2" fill="#4ec77a"/>
+  <rect x="15" y="5.5" width="2" height="3" fill="#4ec77a"/>
+  <!-- stopwatch body -->
+  <circle cx="16" cy="19" r="9.5" fill="none" stroke="#4ec77a" stroke-width="2.4"/>
+  <!-- hand -->
+  <path d="M16 19 L16 13.5" stroke="#4ec77a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 19 L20 21.5" stroke="#4ec77a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="16" cy="19" r="1.6" fill="#4ec77a"/>
+</svg>
